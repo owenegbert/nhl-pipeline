@@ -1,0 +1,9 @@
+# dbt reads this file when you run dbt from inside the nhl_dbt folder.
+# "dev" uses a local DuckDB file. Add a Snowflake target in Phase 6.
+nhl:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/nhl.duckdb
+      threads: 4

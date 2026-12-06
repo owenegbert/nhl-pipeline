@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: fct_shots
+    description: One row per unblocked shot attempt, with distance and angle to the net.
+    columns:
+      - name: play_id
+        data_tests: [not_null, unique]
+      - name: shooter_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_players')
+                field: player_id
+      - name: is_goal
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false

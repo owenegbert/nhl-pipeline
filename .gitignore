@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Data (rebuilt by the pipeline, too big for Git)
+data/
+
+# dbt
+nhl_dbt/target/
+nhl_dbt/logs/
+nhl_dbt/dbt_packages/
+logs/
+
+# Secrets
+.env

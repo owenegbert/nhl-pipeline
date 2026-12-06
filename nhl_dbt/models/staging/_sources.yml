@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw NHL API data loaded by load.py
+    tables:
+      - name: games
+        columns:
+          - name: game_id
+            data_tests: [not_null, unique]
+          - name: home_team_id
+            data_tests: [not_null]
+          - name: away_team_id
+            data_tests: [not_null]
+      - name: plays
+        columns:
+          - name: game_id
+            data_tests: [not_null]
+          - name: event_id
+            data_tests: [not_null]
+      - name: roster_spots

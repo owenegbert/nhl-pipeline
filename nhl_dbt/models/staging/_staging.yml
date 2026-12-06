@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_plays
+    columns:
+      - name: play_id
+        data_tests: [not_null, unique]
+  - name: stg_players
+    columns:
+      - name: player_id
+        data_tests: [not_null, unique]
