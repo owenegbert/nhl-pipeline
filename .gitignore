@@ -14,3 +14,4 @@ logs/
 
 # Secrets
 .env
+nhl_dbt/.user.yml
