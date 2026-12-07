@@ -4,6 +4,7 @@ select
     s.game_id,
     s.game_date,
     s.season,
+    s.game_type,
     s.shooter_id as player_id,
     p.first_name || ' ' || p.last_name as player_name,
     s.shooting_team_id as team_id,

@@ -6,12 +6,13 @@
 -- situation_code digits: away goalie in net, away skaters, home skaters, home goalie in net.
 
 with shots as (
-    select p.*, g.home_team_id, g.away_team_id, g.season, g.game_date
+    select p.*, g.home_team_id, g.away_team_id, g.season, g.game_type, g.game_date
     from {{ ref('stg_plays') }} p
     join {{ ref('stg_games') }} g using (game_id)
     where p.event_type in ('shot-on-goal', 'goal', 'missed-shot')
       and p.x_coord is not null
       and p.y_coord is not null
+      and p.period_type <> 'SO'   -- shootout attempts are not real shots or goals
 ),
 
 with_context as (
@@ -43,6 +44,7 @@ select
     play_id,
     game_id,
     season,
+    game_type,
     game_date,
     period_number,
     time_in_period,
