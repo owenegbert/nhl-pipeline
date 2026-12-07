@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: fct_shots
-    description: One row per unblocked shot attempt, with distance and angle to the net.
+    description: One row per unblocked shot attempt, with distance, angle and strength state.
     columns:
       - name: play_id
         data_tests: [not_null, unique]
@@ -11,7 +11,7 @@ models:
           - not_null
           - relationships:
               arguments:
-                to: ref('stg_players')
+                to: ref('dim_players')
                 field: player_id
       - name: is_goal
         data_tests:
@@ -19,3 +19,22 @@ models:
               arguments:
                 values: [0, 1]
                 quote: false
+      - name: strength_state
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['5v5', 'power_play', 'shorthanded', 'empty_net', 'other_even', 'unknown']
+
+  - name: fct_player_game
+    description: One row per player per game with shot and goal totals.
+    columns:
+      - name: player_id
+        data_tests: [not_null]
+      - name: goals
+        data_tests: [not_null]
+
+  - name: dim_players
+    description: One row per player, with position group.
+    columns:
+      - name: player_id
+        data_tests: [not_null, unique]
