@@ -9,7 +9,7 @@ select
     p.first_name || ' ' || p.last_name as player_name,
     s.shooting_team_id as team_id,
     count(*) as shot_attempts,
-    count(*) filter (where s.event_type in ('shot-on-goal', 'goal')) as shots_on_goal,
+    sum(case when s.event_type in ('shot-on-goal', 'goal') then 1 else 0 end) as shots_on_goal,
     sum(s.is_goal) as goals,
     round(avg(s.shot_distance_ft), 1) as avg_shot_distance_ft
 from {{ ref('fct_shots') }} s

@@ -19,10 +19,18 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-python extract.py --start 2026-11-01 --end 2026-11-07
+python extract.py --start 2025-10-07 --end 2026-04-20
 python load.py
 cd nhl_dbt && dbt build
 ```
+
+## Data Validation
+
+Validation: Compared 2025–26 goal totals with official NHL stats. The first run was too high (Caufield 57 vs. 51 official) because shootout attempts and early playoff games were included. After excluding shootouts and filtering to regular-season games, MacKinnon (53) and Caufield (51) match official totals exactly.
+
+the DAG now assumes the project lives in ~/Downloads/nhl-pipeline. If you move the folder, update that one line. A production setup would read the path from an Airflow Variable or an environment variable instead, which is worth adding to your "What I'd do next" list.
+
+
 
 ## Data source
 

@@ -5,6 +5,11 @@ sources:
     description: Raw NHL API data loaded by load.py
     tables:
       - name: games
+        config:
+          loaded_at_field: "cast(game_date as timestamp)"
+          freshness:
+            warn_after: {count: 3, period: day}
+            error_after: {count: 6, period: day}
         columns:
           - name: game_id
             data_tests: [not_null, unique]
